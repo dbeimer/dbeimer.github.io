@@ -2,8 +2,7 @@
 import NavAlter from "../components/Nav";
 import "../styles/animated-gradient.css";
 const { title } = Astro.props;
-import moment from "moment";
-let year = moment().format("YYYY");
+let year = new Date().getFullYear();
 ---
 
 <!doctype html>

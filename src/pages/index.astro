@@ -11,8 +11,8 @@ import WrittingText from "../components/WrittingText";
 import { Image } from "astro:assets";
 
 
-let posts = await Astro.glob("../pages/blog/*.md");
-let projects = await Astro.glob("../pages/projects/*.md");
+let posts = Object.values(import.meta.glob("../pages/blog/*.md", { eager: true }));
+let projects = Object.values(import.meta.glob("../pages/projects/*.md", { eager: true }));
 let jobs = [
   {
     position: "Co-founder & Gerente General",
