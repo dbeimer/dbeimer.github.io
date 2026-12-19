@@ -70,13 +70,13 @@ let skills = [
 <MainLayout>
   <HeroWithAssistant client:only="react" />
 
-  <section class="mb-16 sm:mb-24 reveal">
-    <h2 class="font-mono text-base sm:text-lg font-semibold mb-4 sm:mb-6 tracking-tight">Skills</h2>
+  <section class="mb-16 sm:mb-24">
+    <h2 class="font-display text-2xl sm:text-3xl font-normal mb-4 sm:mb-6 tracking-tight">Skills</h2>
     <SkillsGrid client:only="react" />
   </section>
 
-  <section class="mb-16 sm:mb-24 reveal">
-    <h2 class="font-mono text-base sm:text-lg font-semibold mb-4 sm:mb-6 tracking-tight">Proyectos</h2>
+  <section class="mb-16 sm:mb-24">
+    <h2 class="font-display text-2xl sm:text-3xl font-normal mb-4 sm:mb-6 tracking-tight">Proyectos</h2>
     <div class={`grid gap-px ${projects.length === 1 ? '' : 'md:grid-cols-2'}`}>
       {
         projects.map((a, b) => (
@@ -102,8 +102,8 @@ let skills = [
     </div>
   </section>
 
-  <section class="mb-16 sm:mb-24 reveal">
-    <h2 class="font-mono text-base sm:text-lg font-semibold mb-4 sm:mb-6 tracking-tight">Posts</h2>
+  <section class="mb-16 sm:mb-24">
+    <h2 class="font-display text-2xl sm:text-3xl font-normal mb-4 sm:mb-6 tracking-tight">Posts</h2>
     <div class={`grid gap-px ${posts.length === 1 ? '' : 'md:grid-cols-2'}`}>
       {
         posts.map((a, b) => (
@@ -129,8 +129,8 @@ let skills = [
     </div>
   </section>
 
-  <section class="mb-16 sm:mb-20 reveal">
-    <h2 class="font-mono text-base sm:text-lg font-semibold mb-4 sm:mb-6 tracking-tight">Experiencia</h2>
+  <section class="mb-16 sm:mb-20">
+    <h2 class="font-display text-2xl sm:text-3xl font-normal mb-4 sm:mb-6 tracking-tight">Experiencia</h2>
     <ExperienceTimeline client:only="react" jobs={jobs} />
   </section>
 

@@ -20,15 +20,15 @@ const { frontmatter } = Astro.props;
         aria-label="Imagen principal del artículo"
       />
     )}
-    <div class="mb-10 hero-text-reveal">
-      <h1 class="mt-2 font-mono text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight">{frontmatter.title}</h1>
-      <p class="mt-3 font-mono text-[10px] text-black/30 dark:text-white/30 flex gap-3 tracking-wider">
+    <div class="mb-10">
+      <h1 class="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight">{frontmatter.title}</h1>
+      <p class="mt-3 font-mono text-xs text-black/60 dark:text-white/60 flex gap-3 tracking-wider">
         <span>{frontmatter.author}</span>
         <span aria-hidden="true">/</span>
         <span>{frontmatter.date}</span>
       </p>
     </div>
-    <article class="blog-content hero-text-reveal-delay">
+    <article class="blog-content">
       <slot />
     </article>
   </section>
@@ -39,11 +39,15 @@ const { frontmatter } = Astro.props;
   @tailwind utilities;
 
   @layer base {
+    .blog-content {
+      max-width: 68ch;
+      margin-inline: auto;
+    }
     .blog-content h1 {
-      @apply text-2xl mb-3 mt-8 font-semibold font-mono tracking-tight;
+      @apply text-3xl mb-3 mt-8 font-normal font-display tracking-tight;
     }
     .blog-content h2 {
-      @apply text-xl mt-10 mb-4 font-semibold font-mono tracking-tight;
+      @apply text-2xl mt-10 mb-4 font-normal font-display tracking-tight;
       position: relative;
       padding-bottom: 8px;
     }
@@ -58,7 +62,7 @@ const { frontmatter } = Astro.props;
       opacity: 0.2;
     }
     .blog-content h3 {
-      @apply text-lg mt-8 mb-3 font-semibold font-mono tracking-tight;
+      @apply text-xl mt-8 mb-3 font-normal font-display tracking-tight;
     }
     .blog-content pre {
       margin: 28px 0 !important;
@@ -81,14 +85,14 @@ const { frontmatter } = Astro.props;
       scrollbar-width: thin !important;
       font-size: 12px !important;
       line-height: 1.7 !important;
-      font-family: 'JetBrains Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
+      font-family: 'IBM Plex Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
       background: transparent !important;
       border-radius: 0 !important;
       position: relative;
       z-index: 1;
     }
     .blog-content p {
-      @apply text-black/55 dark:text-white/55 text-sm leading-[1.8] mb-4;
+      @apply text-black/70 dark:text-white/70 text-base leading-[1.75] mb-5;
     }
     .blog-content a {
       @apply text-black dark:text-white no-underline transition-opacity font-mono text-xs;
@@ -99,7 +103,7 @@ const { frontmatter } = Astro.props;
       opacity: 0.5;
     }
     .blog-content ul, .blog-content ol {
-      @apply list-disc ml-6 mb-3 text-sm text-black/50 dark:text-white/50;
+      @apply list-disc ml-6 mb-4 text-base text-black/70 dark:text-white/70;
     }
     .blog-content li {
       @apply mb-1 leading-[1.7];
@@ -110,7 +114,7 @@ const { frontmatter } = Astro.props;
       padding: 2px 8px !important;
       border-radius: 0 !important;
       font-size: 0.8em !important;
-      font-family: 'JetBrains Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
+      font-family: 'IBM Plex Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
     }
     .dark .blog-content :not(pre) > code {
       background: rgba(255, 255, 255, 0.08) !important;

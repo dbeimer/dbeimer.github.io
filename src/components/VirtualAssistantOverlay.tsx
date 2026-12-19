@@ -8,17 +8,22 @@ interface VirtualAssistantOverlayProps {
 
 export default function VirtualAssistantOverlay({ open, onClose }: VirtualAssistantOverlayProps) {
   const circleRef = useRef<HTMLDivElement>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [visible, setVisible] = useState(open);
   const [animState, setAnimState] = useState<"in" | "out" | null>(null);
 
   useEffect(() => {
     if (open) {
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
       setVisible(true);
       setAnimState("in");
     } else if (visible) {
       setAnimState("out");
-      setTimeout(() => setVisible(false), 3000);
+      closeTimeoutRef.current = setTimeout(() => setVisible(false), 300);
     }
+    return () => {
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    };
   }, [open]);
 
   const classAnimation = animState === "in" ? "" : animState === "out" ? " animating-out" : "";
@@ -48,7 +53,7 @@ export default function VirtualAssistantOverlay({ open, onClose }: VirtualAssist
       </div>
       <div className="fixed bottom-0 left-0 w-full z-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 py-4 sm:py-5 border-t border-black/10 dark:border-white/10 bg-white/90 dark:bg-black/90 backdrop-blur-md flex flex-row items-center justify-center text-center relative">
-          <span className="text-xs sm:text-sm text-black/70 dark:text-white/70 tracking-wide block w-full pr-8">
+          <span className="text-sm sm:text-base text-black/70 dark:text-white/70 tracking-wide block w-full pr-8">
             Esta funcionalidad está siendo construida.<br />
             Pronto podrás interactuar con un asistente virtual inteligente.
           </span>

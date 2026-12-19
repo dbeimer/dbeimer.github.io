@@ -2,13 +2,13 @@
 const { title, imgUrl, description, url } = Astro.props;
 ---
 <article class="mt-4 w-full border-b border-black/10 dark:border-white/10 flex flex-col overflow-hidden hover:border-black dark:hover:border-white transition-colors">
-  <a href={url} target="_blank" rel="noopener noreferrer" class="group block focus:outline-none">
+  <a href={url} target="_blank" rel="noopener noreferrer" class="group block">
     <div class="scanlines h-36 bg-black/5 dark:bg-white/5 flex items-center justify-center">
       {imgUrl && <img src={imgUrl} alt={title} class="object-cover w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0" loading="lazy" />}
     </div>
     <div class="py-4">
-      <h3 class="font-mono text-xs font-semibold uppercase tracking-widest group-hover:opacity-70 transition-opacity">{title}</h3>
-      <p class="text-black/40 dark:text-white/40 mt-1 text-xs">{description}</p>
+      <h3 class="font-mono text-sm font-semibold uppercase tracking-widest group-hover:opacity-70 transition-opacity">{title}</h3>
+      <p class="text-black/60 dark:text-white/60 mt-1 text-sm">{description}</p>
     </div>
   </a>
 </article>

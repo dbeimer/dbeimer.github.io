@@ -20,10 +20,17 @@ export default function SkillsGrid() {
 
   useEffect(() => {
     if (!ref.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) {
+      ref.current.classList.add("visible");
+      return;
+    }
+    ref.current.classList.add("is-pending");
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           ref.current?.classList.add("visible");
+          ref.current?.classList.remove("is-pending");
         }
       },
       { threshold: 0.15 }
@@ -38,14 +45,14 @@ export default function SkillsGrid() {
         <div
           key={skill.name}
           className="flex flex-col items-center justify-center py-6 px-2 sm:py-8 md:py-10 md:px-4 cursor-pointer group border-b border-r border-black/10 dark:border-white/10 transition-all duration-300"
-          style={{ transitionDelay: `${i * 50}ms` }}
+          style={{ transitionDelay: `${Math.min(i * 18, 180)}ms` }}
         >
           <skill.icon
-            className="skill-icon w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 opacity-40 transition-all duration-300 group-hover:opacity-100 group-hover:scale-110"
+            className="skill-icon w-6 h-6 sm:w-7 sm:h-7 md:w-9 md:h-9 mb-2 sm:mb-3 opacity-60 transition-all duration-300 group-hover:opacity-100 group-hover:scale-110"
             style={{ color: "currentColor" }}
             aria-label={skill.name}
           />
-          <span className="font-mono text-[8px] sm:text-[9px] md:text-[10px] uppercase tracking-wider text-center select-none text-black/40 dark:text-white/40 group-hover:text-black dark:group-hover:text-white transition-all duration-300">
+          <span className="font-mono text-[10px] sm:text-[11px] md:text-xs uppercase tracking-wider text-center select-none text-black/60 dark:text-white/60 group-hover:text-black dark:group-hover:text-white transition-all duration-300">
             {skill.name}
           </span>
         </div>

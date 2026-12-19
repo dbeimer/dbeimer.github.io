@@ -4,11 +4,12 @@ let projects = await Astro.glob("../pages/projects/*.md");
 ---
 <MainLayout>
   <div class="mt-16"></div>
-  <section class="w-full mb-8 hero-text-reveal">
-    <h1 class="font-mono text-base sm:text-lg font-semibold tracking-tight mb-6">Proyectos</h1>
+  <section class="w-full mb-8">
+    <h1 class="font-display text-3xl sm:text-4xl font-normal tracking-tight mb-6">Proyectos</h1>
     <input
       id="search-input"
       type="text"
+      aria-label="Buscar proyectos"
       class="font-mono text-sm h-10 w-full border-b border-black/15 dark:border-white/15 px-0 bg-transparent focus:outline-none focus:border-black dark:focus:border-white tracking-wide transition-all duration-500"
       placeholder="Buscar..."
       autocomplete="off"
@@ -18,19 +19,19 @@ let projects = await Astro.glob("../pages/projects/*.md");
   {projects.map((project, i) => (
     <a
       href={project.url}
-      class="search-item block mb-6 group no-underline reveal"
+      class="search-item block mb-6 group no-underline"
       style={`transition-delay: ${i * 100}ms`}
       data-title={project.frontmatter.title?.toLowerCase()}
       data-desc={project.frontmatter.description?.toLowerCase()}
     >
       <div class="border-b border-black/8 dark:border-white/8 pb-5 group-hover:border-black dark:group-hover:border-white transition-all duration-500 group-hover:pl-3">
-        <h3 class="font-mono text-sm font-semibold transition-opacity duration-300 group-hover:opacity-70">{project.frontmatter.title}</h3>
-        <p class="text-xs text-black/40 dark:text-white/40 mt-1">{project.frontmatter.description}</p>
+        <h3 class="font-mono text-base font-semibold transition-opacity duration-300 group-hover:opacity-70">{project.frontmatter.title}</h3>
+        <p class="text-sm text-black/60 dark:text-white/60 mt-1">{project.frontmatter.description}</p>
       </div>
     </a>
   ))}
   </section>
-  <p id="no-results" class="hidden text-xs text-black/30 dark:text-white/30 font-mono tracking-wider mt-4">Sin resultados.</p>
+  <p id="no-results" class="hidden text-sm text-black/60 dark:text-white/60 font-mono tracking-wider mt-4">Sin resultados.</p>
 </MainLayout>
 <script>
   const input = document.getElementById("search-input") as HTMLInputElement;

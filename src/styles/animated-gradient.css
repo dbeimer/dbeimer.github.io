@@ -4,6 +4,29 @@
 
 @layer components {
 
+  ::selection {
+    color: #fff;
+    background: #111;
+  }
+  .dark ::selection {
+    color: #000;
+    background: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  html {
+    scrollbar-color: rgba(0, 0, 0, 0.45) transparent;
+    scrollbar-width: thin;
+  }
+  .dark {
+    scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+  }
+
   .dot-grid {
     background-image: radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px);
     background-size: 24px 24px;
@@ -32,11 +55,6 @@
     height: 6px;
     border-radius: 50%;
     background: currentColor;
-    animation: status-blink 2s ease-in-out infinite;
-  }
-  @keyframes status-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.2; }
   }
 
   .glitch-hover {
@@ -185,7 +203,11 @@
     background: currentColor;
     margin-left: 2px;
     vertical-align: baseline;
-    animation: cursor-blink 1s step-end infinite;
+    opacity: 0.35;
+  }
+  .terminal-cursor.is-typing {
+    opacity: 1;
+    animation: cursor-blink 0.8s step-end infinite;
   }
   @keyframes cursor-blink {
     0%, 100% { opacity: 1; }
@@ -193,7 +215,7 @@
   }
 
   .code-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-weight: 400;
     font-size: 11px;
     letter-spacing: 0.05em;
@@ -216,16 +238,6 @@
   }
   .card-premium:hover {
     @apply border-black dark:border-white;
-  }
-  .card-premium:hover::before {
-    animation: border-scan 1.5s linear infinite;
-  }
-  @keyframes border-scan {
-    0%   { border-image: linear-gradient(0deg, currentColor 0%, transparent 30%) 1; }
-    25%  { border-image: linear-gradient(90deg, currentColor 0%, transparent 30%) 1; }
-    50%  { border-image: linear-gradient(180deg, currentColor 0%, transparent 30%) 1; }
-    75%  { border-image: linear-gradient(270deg, currentColor 0%, transparent 30%) 1; }
-    100% { border-image: linear-gradient(360deg, currentColor 0%, transparent 30%) 1; }
   }
   .card-premium:hover .card-image-top {
     transform: scale(1.03);
@@ -257,44 +269,34 @@
     animation: glitch-img-2 0.5s ease-in-out;
   }
   .card-title {
-    @apply text-xs font-mono font-medium uppercase tracking-widest;
+    @apply text-sm font-mono font-medium uppercase tracking-widest;
   }
   .card-desc {
-    @apply text-xs text-black/40 dark:text-white/40 mt-1 font-body;
+    @apply text-sm text-black/60 dark:text-white/60 mt-1 font-body;
   }
 
-  .reveal {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .reveal-stagger > * {
+  .reveal-stagger.is-pending > * {
     opacity: 0;
     transform: translateY(20px);
-    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .reveal-stagger.visible > *:nth-child(1)  { transition-delay: 0ms; }
-  .reveal-stagger.visible > *:nth-child(2)  { transition-delay: 60ms; }
-  .reveal-stagger.visible > *:nth-child(3)  { transition-delay: 120ms; }
-  .reveal-stagger.visible > *:nth-child(4)  { transition-delay: 180ms; }
-  .reveal-stagger.visible > *:nth-child(5)  { transition-delay: 240ms; }
-  .reveal-stagger.visible > *:nth-child(6)  { transition-delay: 300ms; }
-  .reveal-stagger.visible > *:nth-child(7)  { transition-delay: 360ms; }
-  .reveal-stagger.visible > *:nth-child(8)  { transition-delay: 420ms; }
-  .reveal-stagger.visible > *:nth-child(9)  { transition-delay: 480ms; }
-  .reveal-stagger.visible > *:nth-child(10) { transition-delay: 540ms; }
-  .reveal-stagger.visible > *:nth-child(11) { transition-delay: 600ms; }
-  .reveal-stagger.visible > *:nth-child(12) { transition-delay: 660ms; }
   .reveal-stagger.visible > * {
     opacity: 1;
     transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 150ms !important;
+    }
+    .reveal-stagger > *, .timeline-item {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   .link-hover {
@@ -344,7 +346,7 @@
     position: absolute;
     top: 10px;
     right: 14px;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: 0.12em;
@@ -385,7 +387,7 @@
     scrollbar-width: thin;
     font-size: 12px !important;
     line-height: 1.7 !important;
-    font-family: 'JetBrains Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
+    font-family: 'IBM Plex Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
     background: transparent !important;
     border-radius: 0 !important;
     position: relative;
@@ -398,7 +400,7 @@
     padding: 2px 8px !important;
     border-radius: 0 !important;
     font-size: 0.85em !important;
-    font-family: 'JetBrains Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
+    font-family: 'IBM Plex Mono', ui-monospace, "SF Mono", Monaco, "Cascadia Code", Menlo, monospace !important;
   }
   .dark :not(pre) > code {
     background: rgba(255, 255, 255, 0.08) !important;
@@ -406,7 +408,7 @@
 
   .hero-image-reveal {
     clip-path: inset(0 100% 0 0);
-    animation: image-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+    animation: image-reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
   }
   @keyframes image-reveal {
     to { clip-path: inset(0 0 0 0); }
@@ -414,68 +416,77 @@
 
   .hero-text-reveal {
     opacity: 0;
-    transform: translateY(24px);
-    animation: text-slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+    transform: translateY(12px);
+    animation: text-slide-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
   }
   .hero-text-reveal-delay {
     opacity: 0;
-    transform: translateY(24px);
-    animation: text-slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+    transform: translateY(12px);
+    animation: text-slide-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
   }
   .hero-text-reveal-delay-2 {
     opacity: 0;
-    transform: translateY(24px);
-    animation: text-slide-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.1s forwards;
+    transform: translateY(12px);
+    animation: text-slide-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
   }
   @keyframes text-slide-up {
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-image-reveal {
+      clip-path: none;
+    }
+    .hero-text-reveal, .hero-text-reveal-delay, .hero-text-reveal-delay-2 {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+    .reveal-stagger.is-pending > * {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   .neon-ring {
     --ring-border: 2rem;
     --ring-color: #000;
     --ring-glow-outer: transparent;
+    width: 14rem;
+    height: 14rem;
     border-radius: 50%;
     border: var(--ring-border) solid var(--ring-color);
     box-shadow: 0 0 48px 12px var(--ring-glow-outer);
-    animation: breath 2s cubic-bezier(0.2, 0, 0.4, 1) infinite,
-      entrance 1.5s cubic-bezier(0.2, 0, 0.4, 1) forwards;
+    animation: entrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   .ring-container {
     display: flex;
     justify-content: center;
     align-items: center;
-    animation: container-entrance 1.5s cubic-bezier(0.2, 0, 0.4, 1) forwards;
+    width: 100%;
+    height: 80%;
+    animation: container-entrance 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
   .dark .neon-ring { --ring-color: #fff; }
   .neon-ring.animating-out {
-    animation: exit 3s cubic-bezier(0.2, 0, 0.4, 1) forwards;
+    animation: exit 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
   .ring-container.animating-out {
-    animation: container-exit 3s cubic-bezier(0.2, 0, 0.4, 1) forwards;
+    animation: container-exit 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
   }
 
   @keyframes container-entrance {
-    0% { width: 0; height: 0; }
-    100% { width: 100%; height: 80%; }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes entrance {
-    0%  { background: black; width: 1.2rem; height: 1.2rem; }
-    70% { background: black; width: 1.2rem; height: 1.2rem; }
-    100% { background: transparent; width: 14rem; height: 14rem; }
+    from { background: #000; transform: scale(0.1); }
+    to { background: transparent; transform: scale(1); }
   }
   @keyframes container-exit {
-    0%  { width: 100%; height: 80%; }
-    40% { width: 100%; height: 80%; }
-    100% { width: 0; height: 0; }
+    to { opacity: 0; }
   }
   @keyframes exit {
-    0%   { background: transparent; width: 14rem; height: 14rem; }
-    60%  { background: transparent; width: 1.2rem; height: 1.2rem; }
-    100% { background: black; width: 1.2rem; height: 1.2rem; }
-  }
-  @keyframes breath {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.04); opacity: 0.85; }
+    to { background: #000; transform: scale(0.1); }
   }
 }

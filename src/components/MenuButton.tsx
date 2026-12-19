@@ -11,10 +11,10 @@ const MenuButton: React.FC<MenuButtonProps> = ({ onClick, className = "", ariaEx
   <button
     data-collapse-toggle="navbar-default"
     type="button"
-    className={`inline-flex items-center ml-3 md:hidden focus:outline-none text-xl hover:opacity-50 p-2 transition-opacity duration-200 ${className}`}
+    className={`inline-flex items-center ml-3 md:hidden text-xl hover:opacity-70 p-2 transition-opacity duration-200 ${className}`}
     aria-controls="navbar-default"
     aria-expanded={ariaExpanded}
-    aria-label="Abrir menú de navegación"
+    aria-label={ariaExpanded ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
     onClick={onClick}
     role="button"
   >

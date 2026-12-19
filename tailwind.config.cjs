@@ -5,9 +5,9 @@ module.exports = {
 	theme: {
 		extend: {
 			fontFamily: {
-				display: ['"JetBrains Mono"', 'monospace'],
-				body: ['"Outfit"', 'system-ui', 'sans-serif'],
-				mono: ['"JetBrains Mono"', 'ui-monospace', '"SF Mono"', 'Monaco', 'monospace'],
+				display: ['"IBM Plex Serif"', 'Georgia', 'serif'],
+				body: ['"IBM Plex Sans"', 'system-ui', 'sans-serif'],
+				mono: ['"IBM Plex Mono"', 'ui-monospace', '"SF Mono"', 'Monaco', 'monospace'],
 			},
 		},
 	},
