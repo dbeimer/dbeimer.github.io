@@ -1,6 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-let projects = await Astro.glob("../pages/projects/*.md");
+let projects = Object.values(import.meta.glob("../pages/projects/*.md", { eager: true }));
 ---
 <MainLayout>
   <div class="mt-16"></div>
